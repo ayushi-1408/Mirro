@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core';
-
+import { API } from './config';
 @Component({
   selector: 'app-root',
   template: `
@@ -37,7 +37,7 @@ export class Home {
   constructor() { if (this.token) this.load(); }
 
   private async call(path: string, body?: unknown) {
-    const res = await fetch('http://localhost:8080/api' + path, {
+    const res = await fetch(API + path, {
       method: body ? 'POST' : 'GET', body: body ? JSON.stringify(body) : undefined,
       headers: { 'Content-Type': 'application/json', ...(this.token && { Authorization: `Bearer ${this.token}` }) } });
     if (!res.ok) {

@@ -1,3 +1,4 @@
+import { SYNC } from './config';
 import { Component, Input, OnInit, signal } from '@angular/core';
 import type { Board } from './board';
 import { addTemplate, exportBoard } from './export';
@@ -40,7 +41,7 @@ export class Panel implements OnInit {
 
   private call(path: string, method = 'GET', body?: unknown) {
     const p = this.board.params;
-    return fetch(`http://localhost:1234/boards/${p.get('board')}${path}`, {
+    return fetch(`${SYNC}/boards/${p.get('board')}${path}`, {
       method,
       body: body ? JSON.stringify(body) : undefined,
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${p.get('token')}` },

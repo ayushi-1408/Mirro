@@ -88,4 +88,4 @@ server.on('upgrade', async (req, socket, head) => {
   }
 });
 
-server.listen(1234, () => console.log('sync on :1234'));
+server.listen(Number(process.env.PORT ?? 1234), () => console.log('sync started'));

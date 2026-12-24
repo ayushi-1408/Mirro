@@ -1,5 +1,6 @@
 import { Component, Input, OnDestroy, signal } from '@angular/core';
 import type { Board } from './board';
+import { API } from './config';
 
 @Component({
   selector: 'app-comments',
@@ -26,7 +27,7 @@ export class Comments implements OnDestroy {
   ngOnDestroy() { clearInterval(this.timer); }
 
   private call(path: string, body?: unknown) {
-    return fetch('http://localhost:8080/api' + path, {
+    return fetch(API + path, {
       method: body ? 'POST' : 'GET', body: body ? JSON.stringify(body) : undefined,
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${this.board.params.get('token')}` } });
   }
