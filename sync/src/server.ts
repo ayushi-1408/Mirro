@@ -5,6 +5,7 @@ import jwt from 'jsonwebtoken';
 import { WebSocketServer } from 'ws';
 import * as Y from 'yjs';
 import { db, loadState, saveUpdate } from './store';
+import { registerFeatures } from './features';
 const { setupWSConnection, setPersistence, getYDoc } = require('y-websocket/bin/utils');
 
 // ---- persistence ----
@@ -55,6 +56,7 @@ app.put('/internal/boards/:board/objects/:id', async (req, res) => {
 });
 
 // ---- WebSocket for browsers: ws://host:1234/<boardId>?token=... ----
+registerFeatures(app, openDoc);
 const server = http.createServer(app);
 const wss = new WebSocketServer({ noServer: true });
 

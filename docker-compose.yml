@@ -11,6 +11,7 @@ services:
       DATABASE_URL: "postgres://mirro:${DB_PASSWORD}@db:5432/mirro"
       JWT_SECRET: "${JWT_SECRET}"
       INTERNAL_SECRET: "${INTERNAL_SECRET}"
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
     depends_on: { db: { condition: service_healthy } }
   api:
     build: ./api

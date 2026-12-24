@@ -1,0 +1,44 @@
+/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap');
+
+:root { --bg:#f7f8fa; --surface:#fff; --ink:#1c2333; --muted:#687087; --line:#dde1ea; --accent:#4f55d9; }
+:root[data-theme=dark] { --bg:#141824; --surface:#1e2333; --ink:#e8eaf2; --muted:#9aa1b8; --line:#31384d; --accent:#8d92ff; }
+
+* { box-sizing: border-box; }
+body { margin:0; overflow:hidden; background:var(--bg); color:var(--ink); font:14px/1.4 Manrope, system-ui, sans-serif; }
+
+.canvas { display:block; width:100vw; height:100vh; touch-action:none; cursor:grab; }
+.dot { fill:var(--line); }
+
+.bar { position:fixed; display:flex; align-items:center; gap:4px; padding:6px;
+  background:var(--surface); border:1px solid var(--line); border-radius:12px; }
+.top { top:16px; left:16px; right:16px; justify-content:space-between; padding:8px 16px; }
+.tools { bottom:20px; left:50%; transform:translateX(-50%); max-width:calc(100vw - 32px); overflow-x:auto; }
+.group { display:flex; align-items:center; gap:12px; }
+.brand { font-weight:700; font-size:16px; }
+.muted { color:var(--muted); }
+
+button { font:inherit; font-weight:600; white-space:nowrap; color:var(--ink); background:transparent;
+  border:0; border-radius:8px; padding:8px 12px; cursor:pointer; }
+button:hover { background:var(--bg); color:var(--accent); }
+button:focus-visible { outline:2px solid var(--accent); }
+
+.shape { cursor:move; }
+.shape .body { fill:var(--surface); stroke:var(--line); stroke-width:1.5; }
+.shape.sticky .body { fill:#ffe58a; stroke:none; }
+.shape.frame .body { fill:transparent; stroke-dasharray:6 4; stroke:var(--muted); }
+.shape.text .body { fill:transparent; stroke:none; }
+.shape text { fill:var(--ink); font-weight:600; user-select:none; }
+.shape.sticky text { fill:#3b3000; }
+.shape.selected .body { stroke:var(--accent); stroke-width:2.5; }
+.cursor { fill:var(--accent); font-weight:700; pointer-events:none; }
+.empty { position:fixed; inset:45% 16px auto; text-align:center; color:var(--muted); pointer-events:none; }
+.editor { width:100%; height:30px; border:0; outline:0; background:transparent;
+  text-align:center; font:600 14px Manrope, system-ui, sans-serif; color:var(--ink); }
+.shape.sticky .editor { color:#3b3000; }
+.link { stroke:var(--muted); stroke-width:2; cursor:pointer; }
+.link.selected { stroke:var(--accent); stroke-width:3; }
+.head { fill:var(--muted); }
+.handle { fill:var(--accent); cursor:nwse-resize; }
+.side { top:76px; right:16px; flex-direction:column; align-items:stretch; width:200px; }
+input { font:inherit; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:8px; }
