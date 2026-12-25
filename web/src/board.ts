@@ -137,7 +137,7 @@ export class Board {
     const board = this.params.get('board');
     if (!board) return;
     new IndexeddbPersistence(board, this.doc);
-    this.provider = new WebsocketProvider('WS', board, this.doc,
+    this.provider = new WebsocketProvider(WS, board, this.doc,
       { params: { token: this.params.get('token') ?? '' }, disableBc: true });
     this.provider.on('status', (e: { status: string }) => this.online.set(e.status === 'connected'));
 
