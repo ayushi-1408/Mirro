@@ -43,3 +43,14 @@ button:focus-visible { outline:2px solid var(--accent); }
 .side { top:76px; right:16px; flex-direction:column; align-items:stretch; width:200px; }
 input { font:inherit; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:8px; }
 .side { max-height:calc(100vh - 170px); overflow-y:auto; }
+
+.home { height:100vh; overflow:auto; padding:32px 16px; }
+.card { max-width:440px; margin:0 auto; padding:24px; background:var(--surface); border:1px solid var(--line); border-radius:16px; }
+.card form, .card label { display:flex; flex-direction:column; gap:6px; }
+.card form { gap:16px; }
+.tabs { display:flex; margin:16px 0; border-bottom:1px solid var(--line); }
+.tabs .on { color:var(--accent); border-bottom:2px solid var(--accent); border-radius:0; }
+button.primary { background:var(--accent); color:#fff; }
+button.primary:hover { color:#fff; filter:brightness(1.1); }
+button:disabled { opacity:.6; cursor:wait; }
+select { font:inherit; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px; }
